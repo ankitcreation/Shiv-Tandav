@@ -1,0 +1,242 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<title>Shiv Tandav – Cosmic Experience</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+  transition:background 2s;
+}
+
+/* ===== INTRO ===== */
+.intro{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+
+.intro h1{
+  font-size:3rem;
+  color:#6be7ff;
+  text-shadow:0 0 40px #00f2ff;
+  z-index:2;
+}
+
+/* ===== SHIV COSMIC CORE ===== */
+.shiv-core{
+  position:relative;
+  margin-top:40px;
+  width:280px;
+  height:280px;
+}
+
+.shiv-core::before{
+  content:"";
+  position:absolute;
+  inset:-45px;
+  border-radius:50%;
+  background:conic-gradient(#00f2ff,#003cff,#00f2ff);
+  animation:spin 12s linear infinite;
+  filter:blur(25px);
+}
+
+.shiv-core::after{
+  content:"";
+  position:absolute;
+  inset:-25px;
+  border-radius:50%;
+  background:radial-gradient(circle,#00eaff55,transparent 70%);
+}
+
+.shiv-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  mix-blend-mode:screen;
+  filter:contrast(1.2) brightness(1.1);
+  animation:float 5s ease-in-out infinite;
+  position:relative;
+  z-index:2;
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-22px)}
+}
+
+/* ===== SECTIONS ===== */
+section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.fade{
+  font-size:2.6rem;
+  letter-spacing:2px;
+  opacity:0;
+  transform:scale(0.8);
+  transition:1.6s ease;
+}
+
+.fade small{
+  display:block;
+  font-size:1rem;
+  margin-top:10px;
+  opacity:0.7;
+}
+
+.fade.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* ===== FIRE PARTICLES ===== */
+.fire{
+  position:fixed;
+  bottom:-20px;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:fireMove 3s linear forwards;
+}
+
+@keyframes fireMove{
+  to{
+    transform:translateY(-120vh) scale(0);
+    opacity:0;
+  }
+}
+
+/* ===== PLAY BUTTON ===== */
+#playBtn{
+  position:fixed;
+  top:20px;
+  right:20px;
+  padding:15px 30px;
+  font-size:18px;
+  font-weight:bold;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  background: #6a11cb;
+  color:white;
+  z-index:999;
+  transition: transform 0.2s, background 0.2s;
+}
+
+#playBtn:hover{
+  transform:scale(1.1);
+  background:#2575fc;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== AUDIO ===== -->
+<audio id="shivAudio" loop>
+  <source src="https://image2url.com/r2/default/audio/1771159727669-71c20cf8-f781-4756-8d8b-02adc789ebf7.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<!-- ===== PLAY BUTTON ===== -->
+<button id="playBtn">Play Song</button>
+
+<!-- ===== INTRO ===== -->
+<div class="intro">
+  <h1>🕉️ शिव तांडव स्तोत्र </h1>
+
+  <div class="shiv-core">
+    <img src="https://i.postimg.cc/ZKYC6VVL/IMG-20260215-WA0028.jpg" class="shiv-img" alt="Lord Shiva">
+  </div>
+</div>
+
+<!-- ===== SECTIONS ===== -->
+<section>
+<div id="settings" class="container">
+  ...
+</div>
+
+<!-- Made by Ankit Jha -->
+<div style="margin:30px 0; font-size:1.5em; font-weight:bold; color:#0ff; text-shadow:0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff, 0 0 40px #0ff; font-family:'Segoe UI', sans-serif; text-align:center;">
+  𝐇𝐚𝐩𝐩𝐲 𝐌𝐚𝐡𝐚 𝐒𝐡𝐢𝐯𝐚𝐫𝐚𝐭𝐫𝐢!<br> ✨🔱 🙏
+</div>
+</section>
+
+<script>
+const audio = document.getElementById("shivAudio");
+const playBtn = document.getElementById("playBtn");
+
+/* ===== BUTTON CLICK TO PLAY ===== */
+playBtn.addEventListener("click", ()=>{
+  audio.play().then(()=>{
+    playBtn.style.display = 'none'; // hide button after playing
+  }).catch(err=>{
+    alert("Boss, song play nahi ho raha! Check URL or browser settings.");
+    console.error(err);
+  });
+});
+
+/* ===== FADE + SCROLL EFFECTS ===== */
+let lastVibe = 0;
+
+document.addEventListener("scroll", ()=>{
+  document.querySelectorAll(".fade").forEach(el=>{
+    if(el.getBoundingClientRect().top < innerHeight - 120){
+      el.classList.add("show");
+    }
+  });
+
+  // light vibration on scroll
+  let now = Date.now();
+  if(now - lastVibe > 1200){
+    if("vibrate" in navigator) navigator.vibrate(80);
+    lastVibe = now;
+  }
+
+  // background change after tandav
+  if(scrollY > innerHeight * 2){
+    document.body.style.background = "#120000";
+  }
+});
+
+/* ===== FIRE PARTICLES ===== */
+setInterval(()=>{
+  let f = document.createElement("div");
+  f.className = "fire";
+  f.style.left = Math.random()*100 + "vw";
+  f.style.background = ["orange","red","yellow"][Math.floor(Math.random()*3)];
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),3000);
+},120);
+</script>
+
+</body>
+</html>
